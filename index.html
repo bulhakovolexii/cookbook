@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Моя кулінарна книга</title>
+    <!-- Підключення зовнішнього CSS — цей рядок має бути на кожній сторінці -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <!-- НАВІГАЦІЯ: стилізована через nav { } і nav a { } у styles.css -->
+    <nav>
+      <a href="index.html">🏠 Головна</a>
+      <a href="recipe-1.html">Борщ</a>
+      <a href="recipe-2.html">Млинці</a>
+    </nav>
+
+    <!-- ШАПКА: стилізована через #page-header { } у styles.css -->
+    <div id="page-header">
+      <h1>Моя кулінарна книга</h1>
+      <p>Перевірені рецепти від душі</p>
+    </div>
+
+    <!-- ОСНОВНИЙ КОНТЕНТ: клас .container задає максимальну ширину і центрує блок -->
+    <div class="container">
+
+      <!-- КАРТКА РЕЦЕПТУ 1: клас .recipe-card -->
+      <div class="recipe-card">
+        <!--
+          Зображення-плейсхолдер з picsum.photos:
+          seed/borsch/ — конкретна фотографія (за seed-ом), 180x130 px
+          alt=""       — описує зображення для пошукових систем і зчитувачів
+        -->
+        <img
+          src="https://picsum.photos/seed/borsch/180/130"
+          alt="Тарілка борщу"
+          width="180"
+          height="130"
+        />
+        <h2>Борщ</h2>
+        <p>Класичний борщ на м'ясному бульйоні з буряком, капустою і сметаною.</p>
+        <p>Час приготування: <strong>1,5 год</strong> &nbsp;|&nbsp; Порцій: <strong>6</strong></p>
+        <p><a href="recipe-1.html">Переглянути рецепт →</a></p>
+      </div>
+
+      <!-- КАРТКА РЕЦЕПТУ 2: той самий клас .recipe-card — стиль описується один раз у CSS -->
+      <div class="recipe-card">
+        <img
+          src="https://picsum.photos/seed/pancake/180/130"
+          alt="Стопка млинців"
+          width="180"
+          height="130"
+        />
+        <h2>Млинці</h2>
+        <p>Тонкі млинці на молоці з золотистою скоринкою. Підходять до будь-якої начинки.</p>
+        <p>Час приготування: <strong>30 хв</strong> &nbsp;|&nbsp; Порцій: <strong>4</strong></p>
+        <p><a href="recipe-2.html">Переглянути рецепт →</a></p>
+      </div>
+
+    </div>
+
+  </body>
+</html>
