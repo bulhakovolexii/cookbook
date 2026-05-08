@@ -99,64 +99,137 @@ cookbook/
 /* ── ТЕГ-СЕЛЕКТОР: стиль для всієї сторінки ── */
 body {
     font-family: 'Segoe UI', Arial, sans-serif;
-    background-color: #fafafa;
+    background-color: #fdf6e3;   /* HEX-колір: тепло-кремовий фон */
     margin: 0;
     padding: 0;
-    color: #333;
+    color: #3d2b1f;
 }
 
-/* ── ГРУПОВИЙ СЕЛЕКТОР: однакові стилі для h1 і h2 одразу ── */
-h1, h2 {
+/* ── ГРУПОВИЙ СЕЛЕКТОР: однакові стилі для h1, h2 і h3 одразу ── */
+h1, h2, h3 {
     font-family: Georgia, serif;
 }
 
 /* ── ТЕГ-СЕЛЕКТОР: відступи для параграфів ── */
 p {
-    line-height: 1.6;
+    line-height: 1.7;
+    margin: 0 0 12px 0;
+}
+
+/* ── ТЕГ-СЕЛЕКТОР: рамка для будь-якого зображення на сторінці ── */
+img {
+    border: 3px solid #e0d5c5;
 }
 
 /* ── ТЕГ-СЕЛЕКТОР: фон навігаційної панелі ── */
 nav {
-    background-color: #2c3e50;
-    padding: 12px 20px;
+    background-color: #2c1810;   /* HEX: темно-коричневий */
+    padding: 14px 24px;
 }
 
 /* ── НАЩАДКОВИЙ СЕЛЕКТОР: посилання тільки всередині nav ── */
 nav a {
-    color: white;
+    color: wheat;                /* named color */
     text-decoration: none;
-    margin-right: 20px;
+    margin-right: 24px;
+    font-size: 15px;
 }
 
 /* ── ID-СЕЛЕКТОР: унікальна шапка сторінки ── */
 #page-header {
-    background-color: #e8f4f8;
+    background-color: #922b21;                       /* запасний колір */
+    background-image: url('images/header-bg.jpg');   /* фонове фото */
+    background-size: cover;
+    background-position: center;
+    color: white;
     text-align: center;
-    padding: 30px 20px;
-    border-bottom: 3px solid #2c3e50;
+    padding: 50px 20px;
+}
+
+/* ── НАЩАДКОВИЙ ВІД ID: заголовок всередині шапки ── */
+#page-header h1 {
+    margin: 0 0 10px 0;
+    font-size: 2.4em;
+}
+
+/* ── НАЩАДКОВИЙ ВІД ID: підпис всередині шапки ── */
+#page-header p {
+    margin: 0;
+    font-size: 1.1em;
 }
 
 /* ── КЛАС: картка рецепту на головній ── */
 .recipe-card {
-    border: 1px solid #ddd;
+    background-color: white;
+    border: 1px solid #e0d5c5;
+    border-left: 5px solid #c0392b;   /* HEX: червоний акцент */
     padding: 16px;
     margin: 20px 0;
-    background-color: white;
+    overflow: hidden;   /* потрібно, щоб картка "бачила" floated зображення */
 }
 
 /* ── НАЩАДКОВИЙ ЧЕРЕЗ КЛАС: фото тільки всередині картки ── */
 .recipe-card img {
-    width: 200px;
     float: left;
-    margin-right: 16px;
-    margin-bottom: 8px;
+    margin: 0 16px 8px 0;
+}
+
+/* ── НАЩАДКОВИЙ ЧЕРЕЗ КЛАС: заголовок всередині картки ── */
+.recipe-card h2 {
+    margin: 0 0 8px 0;
+    color: #922b21;
+}
+
+/* ── НАЩАДКОВИЙ ЧЕРЕЗ КЛАС: посилання всередині картки ── */
+.recipe-card a {
+    color: #c0392b;
+    font-weight: bold;
 }
 
 /* ── КЛАС: список інгредієнтів ── */
 .ingredients {
-    background-color: #f0fff0;
-    padding: 12px 20px;
+    background-color: rgb(240, 255, 244);   /* RGB-колір: ніжно-зелений */
     border-left: 4px solid #27ae60;
+    padding: 10px 10px 10px 28px;
+    margin: 0 0 20px 0;
+}
+
+/* ── НАЩАДКОВИЙ ЧЕРЕЗ КЛАС: пункти тільки всередині .ingredients ── */
+.ingredients li {
+    color: #1a5c2a;
+    margin-bottom: 4px;
+}
+
+/* ── КЛАС: кроки приготування ── */
+.steps {
+    padding-left: 24px;
+    margin: 0 0 20px 0;
+}
+
+.steps li {
+    margin-bottom: 10px;
+}
+
+/* ── КЛАС: велике фото на сторінці рецепту ── */
+.dish-photo {
+    width: 560px;
+    margin: 16px 0;
+}
+
+/* ── КЛАС: посилання-кнопка «Назад» ── */
+.back-link {
+    background-color: #2c1810;
+    color: wheat;
+    text-decoration: none;
+    padding: 8px 18px;
+    font-size: 14px;
+}
+
+/* ── ЗАГАЛЬНИЙ КОНТЕЙНЕР: центрує контент і обмежує ширину ── */
+.container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 20px;
 }
 ```
 
@@ -178,35 +251,37 @@ nav a {
   </head>
   <body>
 
-    <!-- Навігація: стилізована через nav і nav a у CSS -->
+    <!-- НАВІГАЦІЯ: стилізована через nav { } і nav a { } у styles.css -->
     <nav>
       <a href="index.html">🏠 Головна</a>
-      <a href="recipe-1.html">Рецепт 1</a>
-      <a href="recipe-2.html">Рецепт 2</a>
+      <a href="recipe-1.html">Борщ</a>
+      <a href="recipe-2.html">Млинці</a>
     </nav>
 
-    <!-- Шапка: стилізована через #page-header у CSS -->
+    <!-- ШАПКА: стилізована через #page-header { } у styles.css -->
     <div id="page-header">
       <h1>Моя кулінарна книга</h1>
       <p>Перевірені рецепти від душі</p>
     </div>
 
-    <!-- Основний контент -->
-    <div style="max-width: 800px; margin: auto; padding: 0 16px;">
+    <!-- ОСНОВНИЙ КОНТЕНТ: клас .container задає максимальну ширину і центрує блок -->
+    <div class="container">
 
-      <!-- Картка рецепту 1 — клас .recipe-card -->
+      <!-- КАРТКА РЕЦЕПТУ 1: клас .recipe-card -->
       <div class="recipe-card">
-        <img src="images/dish-1.jpg" alt="Борщ" width="200" />
-        <h2><a href="recipe-1.html">Борщ</a></h2>
-        <p>Класичний борщ зі сметаною. Час приготування: 1,5 год.</p>
+        <img src="images/dish-1.jpg" alt="Тарілка борщу" width="180" height="130" />
+        <h2>Борщ</h2>
+        <p>Класичний борщ на м'ясному бульйоні з буряком, капустою і сметаною.</p>
+        <p>Час приготування: <strong>1,5 год</strong> &nbsp;|&nbsp; Порцій: <strong>6</strong></p>
         <p><a href="recipe-1.html">Переглянути рецепт →</a></p>
       </div>
 
-      <!-- Картка рецепту 2 — той самий клас .recipe-card -->
+      <!-- КАРТКА РЕЦЕПТУ 2: той самий клас .recipe-card — стиль описується один раз у CSS -->
       <div class="recipe-card">
-        <img src="images/dish-2.jpg" alt="Млинці" width="200" />
-        <h2><a href="recipe-2.html">Млинці</a></h2>
-        <p>Тонкі млинці на молоці з улюбленою начинкою. Час: 30 хв.</p>
+        <img src="images/dish-2.jpg" alt="Стопка млинців" width="180" height="130" />
+        <h2>Млинці</h2>
+        <p>Тонкі млинці на молоці з золотистою скоринкою. Підходять до будь-якої начинки.</p>
+        <p>Час приготування: <strong>30 хв</strong> &nbsp;|&nbsp; Порцій: <strong>4</strong></p>
         <p><a href="recipe-2.html">Переглянути рецепт →</a></p>
       </div>
 
@@ -220,6 +295,7 @@ nav a {
 
 - Обидві картки використовують **той самий клас** `.recipe-card` — стиль написано **один раз** у CSS, а діє на обох
 - Навігація і шапка оформлені через CSS, а не через `style=""` у HTML
+- Ширина контенту задана через клас `.container`, а не через `style=""` у HTML
 
 ---
 
@@ -232,54 +308,72 @@ nav a {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Борщ — Кулінарна книга</title>
-    <!-- Той самий CSS-файл підключаємо знову -->
+    <!-- Той самий CSS-файл: всі стилі вже написані, просто підключаємо -->
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
 
+    <!-- НАВІГАЦІЯ: ті самі класи і теги — той самий вигляд, що й на index.html -->
     <nav>
       <a href="index.html">🏠 Головна</a>
       <a href="recipe-1.html">Борщ</a>
       <a href="recipe-2.html">Млинці</a>
     </nav>
 
+    <!-- ШАПКА: той самий #page-header — та сама картинка і стиль -->
     <div id="page-header">
       <h1>Борщ</h1>
+      <p>Час: 1,5 год &nbsp;·&nbsp; Порцій: 6</p>
     </div>
 
-    <div style="max-width: 800px; margin: auto; padding: 0 16px;">
+    <div class="container">
 
-      <!-- Велике фото страви -->
-      <img src="images/dish-1.jpg" alt="Готовий борщ" width="400" />
+      <!-- ВЕЛИКЕ ФОТО: клас .dish-photo задає ширину -->
+      <img
+        src="images/dish-1.jpg"
+        alt="Тарілка борщу зі сметаною"
+        class="dish-photo"
+        width="560"
+        height="340"
+      />
 
       <h2>Про страву</h2>
       <p>
-        Борщ — традиційний слов'янський суп на основі буряка.
-        Подається гарячим зі сметаною та пампушками з часником.
+        <strong>Борщ</strong> — традиційний суп на основі буряка, визнаний
+        нематеріальною культурною спадщиною ЮНЕСКО. Кожна родина має свій
+        рецепт, але незмінними залишаються буряк, капуста і любов до справи.
       </p>
 
-      <!-- Список інгредієнтів: клас .ingredients зі styles.css -->
+      <!-- СПИСОК ІНГРЕДІЄНТІВ: клас .ingredients -->
       <h2>Інгредієнти</h2>
       <ul class="ingredients">
-        <li>Буряк — 2 шт.</li>
+        <li>М'ясо (яловичина або свинина) — 500 г</li>
+        <li>Буряк — 2 шт. (середні)</li>
         <li>Капуста — 300 г</li>
+        <li>Картопля — 3 шт.</li>
         <li>Морква — 1 шт.</li>
         <li>Цибуля — 1 шт.</li>
         <li>Томатна паста — 2 ст. л.</li>
-        <li>М'ясний бульйон — 2 л</li>
-        <li>Сіль, перець — за смаком</li>
+        <li>Часник — 2–3 зубці</li>
+        <li>Олія — 2 ст. л.</li>
+        <li>Сіль, перець, лавровий лист — за смаком</li>
+        <li>Сметана і зелень — для подачі</li>
       </ul>
 
+      <!-- КРОКИ ПРИГОТУВАННЯ: клас .steps -->
       <h2>Приготування</h2>
-      <ol>
-        <li>Зваріть м'ясний бульйон, дістаньте м'ясо.</li>
-        <li>Натріть буряк, обсмажте з томатною пастою 5 хвилин.</li>
-        <li>Обсмажте цибулю і моркву до золотистого кольору.</li>
-        <li>Закиньте в бульйон капусту, через 10 хвилин — овочі.</li>
-        <li>Варіть ще 15 хвилин, посоліть і поперчіть.</li>
+      <ol class="steps">
+        <li>Залийте м'ясо холодною водою (2,5 л), доведіть до кипіння. Зніміть піну, зменшіть вогонь і варіть 1 годину. Дістаньте м'ясо, наріжте шматочками.</li>
+        <li>Натріть буряк на крупній тертці. Обсмажте на олії 5 хвилин, додайте томатну пасту і смажте ще 3 хвилини.</li>
+        <li>Дрібно наріжте цибулю, натріть моркву. Обсмажте разом до золотистого кольору.</li>
+        <li>Наріжте картоплю кубиками і закиньте в киплячий бульйон. Через 5 хвилин додайте нашатковану капусту.</li>
+        <li>Через 10 хвилин додайте смажені цибулю з морквою та буряк. Варіть ще 10 хвилин.</li>
+        <li>Додайте часник, лавровий лист, сіль і перець. Зніміть з вогню і дайте настоятися 20 хвилин.</li>
+        <li>Подавайте гарячим зі сметаною і свіжою зеленню.</li>
       </ol>
 
-      <p><a href="index.html">← Назад до всіх рецептів</a></p>
+      <!-- ПОСИЛАННЯ-КНОПКА: клас .back-link -->
+      <a href="index.html" class="back-link">← До всіх рецептів</a>
 
     </div>
 
@@ -294,29 +388,28 @@ nav a {
 Аналогічний до `recipe-1.html`. Зміни лише:
 
 - `<title>` і `<h1>` — нова назва страви
-- `<img src="images/dish-2.jpg" alt="..." />`
+- `<img src="images/dish-2.jpg" alt="..." class="dish-photo" width="560" height="340" />`
 - Свій список інгредієнтів і свої кроки приготування
 
-Навігація, ID `page-header`, клас `.ingredients` — **ті самі**, бо підключений той самий `styles.css`.
+Навігація, ID `page-header`, класи `.ingredients`, `.steps`, `.back-link` — **ті самі**, бо підключений той самий `styles.css`.
 
 ---
 
-### Крок 6 — Додай фонове зображення для шапки (бонус)
+### Крок 6 — Фонове зображення для шапки (бонус)
 
-Знайди будь-яке фонове зображення (текстуру, фото кухні, скатертини) і збережи його в `images/header-bg.jpg`.
+Знайди будь-яке фонове зображення (текстуру, фото кухні, скатертини) і збережи його як `images/header-bg.jpg`.
 
-У `styles.css` знайди блок `#page-header` і додай кілька рядків:
+Шапка вже має `background-color: #922b21` — він слугує запасним кольором, якщо фото не завантажиться. Додай `background-image` і супутні властивості до блоку `#page-header` у `styles.css`:
 
 ```css
 #page-header {
-    background-color: #e8f4f8;                     /* запасний колір */
-    background-image: url('images/header-bg.jpg'); /* фонове фото */
+    background-color: #922b21;                       /* запасний колір */
+    background-image: url('images/header-bg.jpg');   /* фонове фото */
     background-size: cover;
     background-position: center;
     color: white;
     text-align: center;
-    padding: 60px 20px;
-    border-bottom: 3px solid #2c3e50;
+    padding: 50px 20px;
 }
 ```
 
